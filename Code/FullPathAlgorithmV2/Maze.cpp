@@ -346,12 +346,6 @@ int Maze::get_random_num(int min, int max)
 
 int Maze::check_space(int Y, int X, int dir)
 {
-	char up = maze[Y - 1][X];
-	char down = maze[Y + 1][X];
-	char left = maze[Y][X - 1];
-	char right = maze[Y][X + 1];
-	char cur_pos = maze[Y][X];
-
 	if (Y <= 0 || Y >= (MAZE_HEIGHT - 1)) {
 		return false;
 	}
