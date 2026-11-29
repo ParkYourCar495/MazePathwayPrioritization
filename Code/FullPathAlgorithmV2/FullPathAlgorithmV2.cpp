@@ -22,6 +22,8 @@ Version: 1.0
 #include "Node.h"
 #include "Minheaptree.h"
 #include "Maze.h"
+#include "Visualizer.h"
+#include <chrono>
 using namespace std;
 
 // Pathfinding prototype
@@ -41,6 +43,9 @@ bool imported_maze = false;
 
 //Time value of O spaces
 int time_penalty = 3;
+
+//Visualizer Object
+Visualizer mazeVisual;
 
 //Random Maze Variables
 int maze_Width = 0;
@@ -88,7 +93,6 @@ int main() {
 
         case 3:
             instantiateMazeObject();
-
             break;
 
         case 4:
@@ -161,8 +165,8 @@ void addMaze()//Imports a maze over global the_maze
         }
         cout << std::endl;
     }
+    mazeVisual.setMaze(&the_maze);
     imported_maze = true;
-
     
 }
 
@@ -252,6 +256,7 @@ void instantiateMazeObject() {
 
     //Load Maze
     imported_maze = true;
+    mazeVisual.setMaze(&the_maze);
 }
 
 
@@ -314,6 +319,8 @@ void Pathfinding()
     int directions_y[] = { 0, -1, 1, 0 };
     int directions_x[] = { 1, 0, 0, -1 };
 
+    //Intializes Screen
+    mazeVisual.begin();
     while (!minheap.IsEmpty())
     {
         //Removes the minheap's first node and loads its info
@@ -322,6 +329,10 @@ void Pathfinding()
         int y = current->y;
         int time = current->time;
         delete current;
+
+        //Draw Maze At Current Position
+        mazeVisual.setPosition(y, x);
+        mazeVisual.PrintMaze();
 
         //Skip a node that doesn't have the current shortest time to a point
         if (time != distances[y][x])
@@ -375,9 +386,13 @@ void Pathfinding()
         }
     }
 
+    
+
     //Ends and prints basically nothing if the finish could not be reached (entirely blocked by walls)
     if (distances[finish_position[0]][finish_position[1]] == infinity)
     {
+        mazeVisual.DrawOptimalPath(distances);
+        mazeVisual.end();
         cout << "No path found.\n";
         return;
     }
@@ -392,6 +407,9 @@ void Pathfinding()
     }
     path.push_back(start_position);
 
+    //Draw Final Path
+    mazeVisual.DrawOptimalPath(path);
+    mazeVisual.end();
 
     //Printing the traversed, shortest path (backwards, to be adjusted to how the path was reconstructed)
     //When running the program, the path is printed in correct start to finish order

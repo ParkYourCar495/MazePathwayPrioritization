@@ -25,4 +25,5 @@ private:
 	int check_space(int Y, int X, int dir);
 	void generate_maze(int Y1, int X1, int Y2, int X2);
 	void draw(int Y, int X, int dir);
+	int checkleftSpace(int Y, int X, int dir);
 };
