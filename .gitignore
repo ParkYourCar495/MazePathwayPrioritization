@@ -361,3 +361,5 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/Code/FullPathAlgorithmV2/FullPathAlgorithmV2.vcxproj
+/Code/FullPathAlgorithmV2/FullPathAlgorithmV2.vcxproj.filters
