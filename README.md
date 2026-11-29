@@ -19,9 +19,9 @@ The application can be terminated with choice 0.
 - C++ 11 Extension
 
 # Installation
-Navigate into the FullPathAlgorithmV2 folder within the Code folder.
-Download the FullPathAlgorithmV2 folder.
-Add the downloaded FullPathAlgorithmV2 folder into the code editing software of your choice.
+- Navigate into the FullPathAlgorithmV2 folder within the Code folder.
+- Download the FullPathAlgorithmV2 folder.
+- Add the downloaded FullPathAlgorithmV2 folder into the code editing software of your choice.
 
 # Use Instructions
 To begin running the program, navigate to the folder holding the files and type the following into the terminal:
