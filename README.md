@@ -25,8 +25,8 @@ Add the downloaded FullPathAlgorithmV2 folder into the code editing software of 
 
 # Use Instructions
 To begin running the program, navigate to the folder holding the files and type the following into the terminal:
-'''
+```
 g++ -std=c++11 FullPathAlgorithmV2.cpp Maze.cpp
-'''
+```
 Menus with numbered prompts should then appear on the terminal.
 To end the program, press "0" while on the main menu function.
