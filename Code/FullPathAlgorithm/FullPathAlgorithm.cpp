@@ -41,15 +41,20 @@ int max_y = 0;
 int main() {
     int choice = -1;
     
+
+    //Intialize random seed
+    std::srand(std::time(nullptr));
+
     while (choice != 0) {
 
         // USER MENU UI
-        cout << "\n===== Maze Path Prioritization =====\n";
-        cout << "1. Start Pathfinding\n";
-        cout << "2. Add Maze Map\n";
-        cout << "0. Exit\n";
-        cout << "Choice: ";
-        cin >> choice;
+        std::cout << "\n===== Maze Path Prioritization =====\n";
+        std::cout << "1. Start Pathfinding\n";
+        std::cout << "2. Add Maze Map\n";
+        std::cout << "3. Generate Random Maze Map\n";
+        std::cout << "0. Exit\n";
+        std::cout << "Choice: ";
+        std::cin >> choice;
 
         // CHOICES
         switch (choice) {
@@ -76,7 +81,7 @@ int main() {
 void addMaze() { // Imports a maze over global the_maze
     cout << "Enter the txt file within the current directory of the maze you wish to import: ";
     string the_file;
-    cin >> the_file;
+    std::cin >> the_file;
     
     ifstream maze_file(the_file);
     if (!maze_file.is_open()) {
@@ -111,7 +116,7 @@ void addMaze() { // Imports a maze over global the_maze
                 max_x += 1;
             }
         }
-        cout << endl;
+        std::cout << std::endl;
     }
     imported_maze = true;
 }

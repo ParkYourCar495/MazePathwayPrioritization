@@ -45,11 +45,13 @@ public:
         vector<vector<int>> return_path = minheap_array[0]->path;
         int return_time = minheap_array[0]->time;
         int count = minheap_array.size();
+
         delete minheap_array[0];
         minheap_array[0] = nullptr;
         minheap_array[0] = minheap_array[count - 1];
         minheap_array[count - 1] = nullptr;
         minheap_array.pop_back();
+
         int iteration = 0;
 
         while (minheap_array.size() > 2 * iteration + 2 && (minheap_array[iteration]->time > minheap_array[2 * iteration + 1]->time ||
@@ -73,6 +75,7 @@ public:
         for (int i = 0; i < return_path.size(); i++) {
             cout << "("<<return_path[i][0] << "," << return_path[i][1] << ") ";
         }
+        */
     }
 
 private:
