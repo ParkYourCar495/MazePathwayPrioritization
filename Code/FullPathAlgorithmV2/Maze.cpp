@@ -27,10 +27,8 @@ void Maze::set_dimensions(int height, int width)
 	initialize_maze();
 }
 
-
 void Maze::initialize_maze()
 {
-
 	int X = 0, Y = 0;
 
 	while (Y != MAZE_HEIGHT) {
@@ -57,7 +55,6 @@ void Maze::initialize_maze()
 	}
 }
 
-
 void Maze::print()
 {
 	int Y = 0; int X = 0;
@@ -75,7 +72,6 @@ void Maze::print()
 	std::cout << std::endl;
 }
 
-
 std::vector<std::vector<char>> Maze::convertMazeToVector()
 {
 	std::vector<std::vector<char>> convertedMaze;
@@ -91,7 +87,6 @@ std::vector<std::vector<char>> Maze::convertMazeToVector()
 
 	return convertedMaze;
 }
-
 
 void Maze::generate_maze()
 {
@@ -118,7 +113,6 @@ void Maze::generate_maze()
 
 		get_next_corner(new_Y1, CX1, CY2, CX2, 'd');
 		generate_maze(new_Y1, CX1, CY2, CX2);
-
 	}
 
 	if (Slice_height < Slice_width) {
@@ -144,7 +138,6 @@ void Maze::generate_maze()
 
 }
 
-
 void Maze::generate_maze(int Y1, int X1, int Y2, int X2)
 {
 	int Slice_height = (Y2 - Y1) + 1;
@@ -169,7 +162,6 @@ void Maze::generate_maze(int Y1, int X1, int Y2, int X2)
 
 		get_next_corner(new_Y1, X1, Y2, X2, 'd');
 		generate_maze(new_Y1, X1, Y2, X2);
-
 	}
 
 	if (Slice_height < Slice_width) {
@@ -189,7 +181,6 @@ void Maze::generate_maze(int Y1, int X1, int Y2, int X2)
 		generate_maze(Y1, new_X1, Y2, new_X2);
 	}
 }
-
 
 void Maze::draw(int Y, int X, int dir)
 {
@@ -215,7 +206,6 @@ void Maze::draw(int Y, int X, int dir)
 		maze[Y][X] = '.';
 		break;
 
-
 	case 1:
 		while (can_write && Y >= 1) {
 			if (can_write == 2) {
@@ -237,7 +227,6 @@ void Maze::draw(int Y, int X, int dir)
 
 	}
 }
-
 
 void Maze::get_next_corner(int& Y1, int& X1, int& Y2, int& X2, char dir)
 {
@@ -278,7 +267,6 @@ void Maze::get_next_corner(int& Y1, int& X1, int& Y2, int& X2, char dir)
 	}
 }
 
-
 int Maze::get_random_position(int min, int max)
 {
 	if ((max - min) == 2) {
@@ -310,7 +298,6 @@ int Maze::get_random_num(int min, int max)
 	return (rand() % (max - min + 1)) + min;
 }
 
-
 int Maze::check_space(int Y, int X, int dir)
 {
 	char up = maze[Y - 1][X];
@@ -318,7 +305,6 @@ int Maze::check_space(int Y, int X, int dir)
 	char left = maze[Y][X - 1];
 	char right = maze[Y][X + 1];
 	char cur_pos = maze[Y][X];
-
 
 	if (Y <= 0 || Y >= (MAZE_HEIGHT - 1)) {
 		return false;
@@ -358,5 +344,10 @@ int Maze::check_space(int Y, int X, int dir)
 		}
 
 		break;
+
+	default:
+        return false;
 	}
+
+    return false;
 }
